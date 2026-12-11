@@ -54,12 +54,6 @@ ai-resume-analyzer/
 └── README.md
 ```
 
-## Requirements
-
-- Python 3.10 or newer
-- Node.js 18 or newer
-- npm
-- MongoDB local installation or MongoDB Atlas account (optional)
 
 ## Run the backend
 
@@ -130,15 +124,3 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/
 MONGODB_DATABASE=resume_analyzer
 FRONTEND_ORIGINS=http://localhost:5173
 ```
-
-
-## Future enhancements
-
-- Semantic matching using Sentence Transformers.
-- Better skill extraction with a curated taxonomy and synonym mapping.
-- Role recommendations using a labeled resume dataset.
-- Authentication and user profiles.
-- More robust ATS formatting checks.
-- Exportable PDF reports.
-- Unit tests and deployment.
-
