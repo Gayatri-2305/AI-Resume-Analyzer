@@ -4,7 +4,6 @@ A full-stack resume analysis project built with **React, Python, FastAPI, NLP, s
 
 The application accepts a PDF/DOCX resume and a job description. It extracts resume text, detects skills, compares the resume with the job description, calculates an indicative match score, identifies missing skills and provides improvement suggestions.
 
-> Important: The score is an educational estimate based on a transparent skill-coverage and TF-IDF text-similarity formula. It is not a real ATS score, hiring decision, or guarantee of selection.
 
 ## Features
 
@@ -111,7 +110,7 @@ Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 
 The frontend expects the API at `http://localhost:8000` by default. To change it, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`.
 
-## Configure MongoDB (optional)
+## Configure MongoDB 
 
 The application can analyze resumes without MongoDB. Without a database connection, reports are returned but not stored.
 
@@ -132,48 +131,6 @@ MONGODB_DATABASE=resume_analyzer
 FRONTEND_ORIGINS=http://localhost:5173
 ```
 
-Do not commit `.env` files or database credentials to GitHub.
-
-## How the match score is calculated
-
-The backend calculates:
-
-- **Skill coverage:** percentage of job-description skills also detected in the resume.
-- **Text similarity:** TF-IDF cosine similarity between the resume text and job description.
-- **Blended match score:** 70% skill coverage + 30% text similarity.
-
-This is a simple, explainable baseline. The skills list is maintained in `backend/services/analyzer.py` and can be extended. Skill detection is keyword-based, so it may miss synonyms or context.
-
-## API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome message |
-| GET | `/api/health` | Health check |
-| POST | `/api/analyze` | Analyze a resume |
-| GET | `/api/history` | Get recent saved reports |
-
-## Test the API
-
-Start the backend, then open `http://localhost:8000/docs`. Use `POST /api/analyze` and provide:
-- a PDF or DOCX resume
-- a job description
-- an optional candidate name
-
-## GitHub upload
-
-From the root project folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial AI Resume Analyzer project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-Replace the remote URL with your own GitHub repository URL.
 
 ## Future enhancements
 
@@ -185,6 +142,3 @@ Replace the remote URL with your own GitHub repository URL.
 - Exportable PDF reports.
 - Unit tests and deployment.
 
-## Responsible use
-
-Use this project as a career-support tool, not as an automated hiring decision-maker. Review extracted information and recommendations manually. Do not upload resumes without permission, and avoid storing unnecessary personal data.
